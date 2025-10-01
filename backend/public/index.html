@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doubt Clearing App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Doubt Clearing App</h1>
+            <div class="user-selection">
+                <button id="studentBtn" class="role-btn active">Student View</button>
+                <button id="teacherBtn" class="role-btn">Teacher View</button>
+            </div>
+        </header>
+
+        <!-- Login/Registration Section -->
+        <div id="loginSection" class="section">
+            <h2>Login / Register</h2>
+            <form id="userForm">
+                <input type="text" id="userName" placeholder="Your Name" required>
+                <input type="email" id="userEmail" placeholder="Your Email" required>
+                <select id="userRole" required>
+                    <option value="">Select Role</option>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+                <button type="submit">Login / Register</button>
+            </form>
+        </div>
+
+        <!-- Student Section -->
+        <div id="studentSection" class="section hidden">
+            <h2>Student Dashboard</h2>
+            <div class="user-info">
+                <span id="studentInfo"></span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+            
+            <div class="doubt-form-container">
+                <h3>Submit a Doubt</h3>
+                <form id="doubtForm">
+                    <input type="text" id="doubtTitle" placeholder="Doubt Title" required>
+                    <input type="text" id="doubtSubject" placeholder="Subject (e.g., Math, Physics)" required>
+                    <textarea id="doubtDescription" placeholder="Describe your doubt in detail..." required></textarea>
+                    <button type="submit">Submit Doubt</button>
+                </form>
+            </div>
+
+            <div class="doubts-container">
+                <h3>My Doubts</h3>
+                <div id="studentDoubts" class="doubts-list"></div>
+            </div>
+        </div>
+
+        <!-- Teacher Section -->
+        <div id="teacherSection" class="section hidden">
+            <h2>Teacher Dashboard</h2>
+            <div class="user-info">
+                <span id="teacherInfo"></span>
+                <button id="teacherLogoutBtn" class="logout-btn">Logout</button>
+            </div>
+            
+            <div class="doubts-container">
+                <h3>All Student Doubts</h3>
+                <div id="allDoubts" class="doubts-list"></div>
+            </div>
+        </div>
+
+        <!-- Doubt Detail Modal -->
+        <div id="doubtModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <div id="doubtDetails"></div>
+                <div id="answerSection" class="hidden">
+                    <h4>Provide Answer</h4>
+                    <textarea id="answerText" placeholder="Type your answer here..." required></textarea>
+                    <button id="submitAnswer">Submit Answer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
